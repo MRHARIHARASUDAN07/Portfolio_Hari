@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARIHARASUDAN A M · Portfolio</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* -------------------- RESET & BASE -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(145deg, #f7f0fc 0%, #e6def0 100%);
+      color: #1e1b2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    /* -------------------- MAIN WRAPPER (glass + color) -------------------- */
+    .portfolio-wrapper {
+      max-width: 1320px;
+      width: 100%;
+      background: rgba(255, 250, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      box-shadow: 0 30px 60px rgba(80, 40, 120, 0.20), 0 10px 25px rgba(0,0,0,0.05);
+      padding: 2.2rem 2.8rem;
+      border: 1px solid rgba(255, 215, 255, 0.5);
+      transition: 0.25s;
+    }
+
+    @media (max-width: 700px) {
+      .portfolio-wrapper { padding: 1.2rem; border-radius: 2rem; }
+    }
+
+    /* -------------------- COLORFUL NAVIGATION -------------------- */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.8rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid rgba(180, 130, 220, 0.3);
+    }
+
+    .nav-btn {
+      background: rgba(255, 240, 255, 0.4);
+      border: none;
+      padding: 0.55rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3d2a5c;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(180, 120, 220, 0.15);
+    }
+
+    .nav-btn i {
+      font-size: 1rem;
+      color: #6b3f8a;
+    }
+
+    .nav-btn:hover {
+      background: #d9c2f0;
+      transform: scale(0.96);
+      box-shadow: 0 4px 12px rgba(130, 70, 180, 0.15);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+      border-color: transparent;
+    }
+
+    .nav-btn.active i {
+      color: white;
+    }
+
+    /* -------------------- PAGE CONTAINER (JS toggles) -------------------- */
+    .page-container {
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0.3; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* -------------------- SHARED CARD STYLES (colorful accents) -------------------- */
+    .section-card {
+      background: rgba(255, 248, 255, 0.65);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 6px 20px rgba(100, 50, 150, 0.07);
+      border: 1px solid rgba(210, 180, 240, 0.4);
+      transition: 0.2s;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2d1b4a;
+      border-bottom: 2px solid rgba(160, 100, 200, 0.25);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title i {
+      color: #7c3aed;
+      font-size: 1.4rem;
+      width: 2rem;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 850px) {
+      .grid-2 { grid-template-columns: 1fr; gap: 1rem; }
+    }
+
+    /* ----- components (colorful touches) ----- */
+    .edu-item { margin-bottom: 1.2rem; }
+    .edu-item .year {
+      font-weight: 600;
+      color: #4d2b6e;
+      background: #e9d5f5;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+    .edu-item h4 { font-size: 1.1rem; font-weight: 700; color: #1f0f33; }
+    .edu-item .sub { color: #4d2b6e; font-weight: 500; font-size: 0.95rem; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+    .chip {
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #2d1b4a;
+      border: 1px solid #c9afe0;
+      box-shadow: 0 2px 6px rgba(120, 70, 170, 0.06);
+    }
+    .chip i { margin-right: 5px; color: #7c3aed; }
+
+    .project-item { margin-top: 1rem; border-left: 4px solid #a855f7; padding-left: 1rem; margin-bottom: 1.5rem; }
+    .project-item h4 { font-weight: 700; color: #1f0f33; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; }
+    .project-item .year-badge { font-weight: 500; background: #e3d0f2; padding: 0rem 0.9rem; border-radius: 30px; font-size: 0.7rem; color: #4d2b6e; }
+    .project-item p { font-size: 0.92rem; line-height: 1.5; color: #2d1b4a; margin-top: 0.25rem; }
+    .highlight { background: #e9d5f5; padding: 0.1rem 0.6rem; border-radius: 20px; font-weight: 600; font-size: 0.75rem; color: #3d1f5e; }
+
+    .achievement-grid { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.3rem; }
+    .achievement-item { background: white; padding: 0.3rem 1.2rem 0.3rem 0.8rem; border-radius: 60px; font-size: 0.82rem; font-weight: 600; border: 1px solid #c9afe0; color: #2d1b4a; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 2px 6px rgba(120, 70, 170, 0.04); }
+    .achievement-item i { color: #c47d2b; }
+
+    .coding-profile { display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; background: #f0e5fa; border-radius: 60px; padding: 0.4rem 1.4rem; margin-top: 0.2rem; border: 1px solid #d9c2f0; }
+    .coding-profile span { font-size: 0.85rem; font-weight: 600; color: #1f0f33; }
+    .coding-profile i { color: #7c3aed; margin-right: 5px; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin: 0.5rem 0 0.2rem; }
+    .skill-tag { background: white; padding: 0.15rem 1rem; border-radius: 40px; font-size: 0.7rem; font-weight: 600; color: #2d1b4a; border: 1px solid #c9afe0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02); }
+    .skill-tag i { margin-right: 0.3rem; color: #7c3aed; }
+
+    .tools-list { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.3rem; }
+    .tools-list span { background: #f0e5fa; padding: 0.1rem 1rem; border-radius: 30px; font-size: 0.7rem; font-weight: 600; color: #2d1b4a; border: 1px solid #d9c2f0; }
+
+    .workshop-item { background: #f0e5fa; padding: 0.5rem 1.2rem; border-radius: 60px; font-size: 0.85rem; margin: 0.6rem 0; border-left: 5px solid #a855f7; }
+    .intern-item { background: #f0e5fa; padding: 0.6rem 1.2rem; border-radius: 30px; margin: 0.6rem 0; border: 1px solid #d9c2f0; }
+
+    hr { border: 0; height: 1px; background: linear-gradient(to right, #c9afe0, transparent); margin: 0.8rem 0; }
+
+    /* ----- page header (colorful) ----- */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px dashed #c9afe0;
+      padding-bottom: 1.2rem;
+    }
+    .page-header .name-title h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #4c1d7a, #9333ea, #6b21a5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header .badge {
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #e9d5f5;
+      padding: 0.25rem 1.4rem;
+      border-radius: 60px;
+      color: #3d1f5e;
+      border: 1px solid #c9afe0;
+    }
+    .quick-contact a {
+      color: #4d2b6e;
+      background: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(120, 70, 170, 0.08);
+      border: 1px solid rgba(160, 100, 200, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+    .quick-contact a:hover { background: #7c3aed; color: white; border-color: #7c3aed; }
+    .quick-contact a:hover i { color: white; }
+
+    /* about / contact */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+    @media (max-width: 650px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .contact-item {
+      background: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid #c9afe0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0.3rem 0.3rem 0.3rem 0;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(120, 70, 170, 0.04);
+    }
+    .contact-item i { color: #7c3aed; }
+
+    .footer-meta {
+      margin-top: 2rem;
+      text-align: right;
+      font-size: 0.75rem;
+      color: #5f4a7a;
+      border-top: 1px solid #d9c2f0;
+      padding-top: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 550px) {
+      .nav-btn { padding: 0.3rem 1rem; font-size: 0.8rem; }
+      .page-header { flex-direction: column; align-items: start; gap: 0.6rem; }
+      .page-header .name-title h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="portfolio-wrapper">
+
+  <!-- ========== NAVIGATION (colorful) ========== -->
+  <nav class="nav-bar">
+    <button class="nav-btn active" data-page="page-home"><i class="fas fa-home"></i> Home</button>
+    <button class="nav-btn" data-page="page-about"><i class="fas fa-user-astronaut"></i> About</button>
+    <button class="nav-btn" data-page="page-contact"><i class="fas fa-address-card"></i> Contact</button>
+  </nav>
+
+  <!-- ========== PAGE CONTAINER ========== -->
+  <div class="page-container">
+
+    <!-- ===== HOME PAGE (removed hari@edge.dev, 4.0 GPA, merit scholar) ===== -->
+    <div id="page-home" class="page active-page">
+      <div class="page-header">
+        <div class="name-title">
+          <h1>HARIHARASUDAN A M</h1>
+          <span class="badge"><i class="fas fa-microchip"></i> ECE · Embedded · AI</span>
+        </div>
+        <div class="quick-contact">
+          <a href="#"><i class="fab fa-github"></i> github</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT COL -->
+        <div>
+          <!-- EDUCATION -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+            <div class="edu-item">
+              <span class="year">2024 – 2026</span>
+              <h4>B.E ECE · Sri Eshwar College</h4>
+              <div class="sub">Till Sem 4 · CGPA 8.41</div>
+            </div>
+            <div class="edu-item">
+              <span class="year">2021 – 2024</span>
+              <h4>Sri Vighneshwar Vidhya Mandir</h4>
+              <div class="sub">SSLC 92% · HSC 93%</div>
+            </div>
+            <!-- removed chip-group with 4.0 GPA and merit scholar -->
+          </div>
+
+          <!-- WORKSHOP + INTERNSHIP -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-tools"></i> Workshops & Internships</div>
+            <div class="workshop-item">
+              <i class="fas fa-microchip" style="margin-right: 8px; color: #7c3aed;"></i>
+              <strong>Embedded Systems & IoT</strong> · MIT Campus (2025) <br>
+              <span style="font-size:0.8rem;">microcontroller programming, sensor interfacing, Embedded C, real‑time IoT</span>
+            </div>
+            <div class="intern-item">
+              <i class="fas fa-cloud" style="margin-right: 8px; color: #7c3aed;"></i>
+              <strong>MERN Stack & AWS Cloud Intern</strong> · Udemy (2026) <br>
+              <span style="font-size:0.85rem;">Full‑stack MERN · RESTful APIs · AWS (EC2, S3) · auth & scalability</span>
+            </div>
+            <div style="margin-top: 0.3rem;">
+              <span class="chip"><i class="fas fa-certificate"></i> Embedded C</span>
+              <span class="chip"><i class="fas fa-certificate"></i> AWS practitioner</span>
+            </div>
+          </div>
+
+          <!-- PROJECTS -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-code"></i> Projects</div>
+            <div class="project-item">
+              <h4>Military Radio Simulator <span class="year-badge">2025</span></h4>
+              <p>Python‑based NATO phonetic text‑to‑speech simulator · SQLite logs · CLI interface.</p>
+              <span class="highlight"><i class="fas fa-terminal"></i> Python · SQLite · CLI</span>
+            </div>
+            <div class="project-item">
+              <h4>Autonomous Rover · Caterpillar Challenge <span class="year-badge">2026</span></h4>
+              <p>AI‑driven rover for berm building · path planning, obstacle detection, real‑time motion control · Jetson/STM integration.</p>
+              <span class="highlight"><i class="fas fa-robot"></i> AI · ROS · Embedded · Jetson</span>
+              <div style="margin-top: 0.3rem; font-size:0.8rem; background:#e9d5f5; padding:0.1rem 1rem; border-radius:60px; display:inline-block; border:1px solid #c9afe0;">
+                <i class="fas fa-trophy" style="color:#c47d2b;"></i> Winner · ₹1.55L cash prize
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COL -->
+        <div>
+          <!-- ACHIEVEMENTS -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-medal"></i> Achievements</div>
+            <div class="achievement-grid">
+              <span class="achievement-item"><i class="fas fa-trophy"></i> Winner · Caterpillar 2026</span>
+              <span class="achievement-item"><i class="fas fa-medal"></i> 3rd · Nat'l Expo CMRIT 2026</span>
+              <span class="achievement-item"><i class="fas fa-flag"></i> Finalist · QUIBITRON (DSA) 2025</span>
+              <span class="achievement-item"><i class="fas fa-award"></i> 2nd · CYBER SYNAPSE 2025</span>
+            </div>
+            <div style="margin-top: 0.6rem; background: linear-gradient(135deg, #4c1d7a, #7c3aed); color: white; padding: 0.2rem 1.2rem; border-radius: 60px; display: inline-block; font-weight: 600; font-size:0.8rem; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);">
+              <i class="fas fa-rupee-sign"></i> 1.55 Lakhs cash prize
+            </div>
+          </div>
+
+          <!-- CODING PROFILES -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-laptop-code"></i> Coding Profiles</div>
+            <div class="coding-profile">
+              <span><i class="fas fa-code"></i> LeetCode · 100+</span>
+              <span><i class="fas fa-code"></i> SkillRack · 800+</span>
+              <span><i class="fas fa-star"></i> HackerRank · 2⭐ Python</span>
+            </div>
+          </div>
+
+          <!-- TECHNICAL SKILLS + TOOLS -->
+          <div class="section-card">
+            <div class="section-title"><i class="fas fa-cogs"></i> Tech Skills</div>
+            <div style="font-weight:700; font-size:0.9rem; color:#2d1b4a;">Programming</div>
+            <div class="skill-tags">
+              <span class="skill-tag"><i class="fas fa-code"></i> C</span>
+              <span class="skill-tag"><i class="fas fa-code"></i> C++</span>
+              <span class="skill-tag"><i class="fas fa-python"></i> Python</span>
+            </div>
+            <div style="font-weight:700; font-size:0.9rem; color:#2d1b4a; margin-top:0.7rem;">µC & HW</div>
+            <div class="skill-tags">
+              <span class="skill-tag"><i class="fas fa-microchip"></i> Arduino</span>
+              <span class="skill-tag"><i class="fas fa-microchip"></i> ESP</span>
+              <span class="skill-tag"><i class="fas fa-microchip"></i> STM32</span>
+              <span class="skill-tag"><i class="fas fa-microchip"></i> Jetson</span>
+            </div>
+            <div style="font-weight:700; font-size:0.9rem; color:#2d1b4a; margin-top:0.7rem;">Core & OS</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Circuit Analysis</span>
+              <span class="skill-tag">Semiconductor Dev.</span>
+              <span class="skill-tag">Digital / Analog</span>
+              <span class="skill-tag">Linux (basics)</span>
+            </div>
+            <hr>
+            <div class="section-title" style="font-size:1rem; border-bottom: none; margin-bottom: 0.2rem; padding-bottom:0;"><i class="fas fa-wrench"></i> Tools</div>
+            <div class="tools-list">
+              <span>MySQL</span><span>VS Code</span><span>Excel</span><span>Arduino IDE</span>
+              <span>Keil</span><span>STM32CubeIDE</span><span>Proteus</span><span>Git/GitHub</span>
+            </div>
+          </div>
+
+          <!-- CERTIFICATIONS -->
+          <div class="section-card" style="margin-bottom:0;">
+            <div class="section-title"><i class="fas fa-certificate"></i> Certifications</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem;">
+              <span class="chip"><i class="fab fa-udemy"></i> C++ · Udemy</span>
+              <span class="chip"><i class="fas fa-microchip"></i> Op-Amps · Udemy</span>
+              <span class="chip"><i class="fas fa-wave-square"></i> Analog Circuits · Udemy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT PAGE ===== -->
+    <div id="page-about" class="page">
+      <div class="page-header">
+        <div class="name-title">
+          <h1>About Hariharasudan</h1>
+          <span class="badge"><i class="fas fa-user-graduate"></i> ECE · Embedded · AI</span>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="section-card">
+          <div class="section-title"><i class="fas fa-bullseye"></i> Who I am</div>
+          <p style="font-size:1.05rem; line-height:1.6; color:#1f0f33;">Passionate about embedded systems, AI-driven automation, and building impactful hardware-software solutions. I thrive at the intersection of electronics and intelligent systems — from microcontroller programming to deploying cloud-native applications.</p>
+          <p style="margin-top:0.8rem; background: #e9d5f5; padding:0.5rem 1.2rem; border-radius:60px; border:1px solid #c9afe0; font-weight:500;"><i class="fas fa-heart" style="color:#b34141;"></i>  I build things that matter: rovers, simulators, and real-time control systems.</p>
+        </div>
+        <div class="section-card">
+          <div class="section-title"><i class="fas fa-award"></i> Highlights</div>
+          <ul style="list-style:none; margin-top:0.2rem;">
+            <li style="padding:0.4rem 0;"><i class="fas fa-check-circle" style="color:#7c3aed;"></i> Winner · Caterpillar Autonomy Challenge 2026 <span style="background:#e9d5f5; padding:0.1rem 0.8rem; border-radius:30px; font-weight:600; font-size:0.75rem; margin-left:0.4rem;">₹1.55 Lakhs</span></li>
+            <li style="padding:0.4rem 0;"><i class="fas fa-check-circle" style="color:#7c3aed;"></i> 3rd place · National Project Expo 2026</li>
+            <li style="padding:0.4rem 0;"><i class="fas fa-check-circle" style="color:#7c3aed;"></i> Finalist · QUIBITRON DSA 2025</li>
+            <li style="padding:0.4rem 0;"><i class="fas fa-check-circle" style="color:#7c3aed;"></i> 2nd · CYBER SYNAPSE 2025</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT PAGE ===== -->
+    <div id="page-contact" class="page">
+      <div class="page-header">
+        <div class="name-title">
+          <h1>Get in touch</h1>
+          <span class="badge"><i class="fas fa-paper-plane"></i> Let’s connect</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; margin-top: 0.5rem;">
+        <div class="contact-item"><i class="fas fa-envelope" style="color:#7c3aed;"></i> maheshhariharasudan@gmail.com</div>
+        <div class="contact-item"><i class="fab fa-github" style="color:#7c3aed;"></i> github.com/hariharasudan</div>
+        <div class="contact-item"><i class="fab fa-linkedin" style="color:#7c3aed;"></i> linkedin.com/in/hariharasudan</div>
+        <div class="contact-item"><i class="fas fa-phone" style="color:#7c3aed;"></i> 9345841644</div>
+      </div>
+      <div style="margin-top: 2rem; background: #f0e5fa; border-radius: 2rem; padding: 1.2rem 1.8rem; border: 1px solid #d9c2f0;">
+        <p><i class="fas fa-map-pin" style="color:#7c3aed;"></i>  Based in Coimbatore · open to remote & on-site opportunities</p>
+        <p style="margin-top:0.3rem;"><i class="fas fa-clock" style="color:#7c3aed;"></i>  Always available for collaborations, hackathons, or a quick chat.</p>
+      </div>
+    </div>
+
+  </div> <!-- end page-container -->
+
+  <!-- footer -->
+  <div class="footer-meta">
+    <span><i class="fas fa-bolt" style="color: #8b5cf6;"></i> embedded · AI · full‑stack</span>
+    <span><i class="far fa-calendar-alt"></i> 2026 · HARIHARASUDAN A M</span>
+  </div>
+
+</div> <!-- end portfolio-wrapper -->
+
+<!-- ========== JAVASCRIPT (navigation) ========== -->
+<script>
+  (function() {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const pages = {
+      home: document.getElementById('page-home'),
+      about: document.getElementById('page-about'),
+      contact: document.getElementById('page-contact'),
+    };
+
+    function setActivePage(pageId) {
+      Object.values(pages).forEach(p => p.classList.remove('active-page'));
+      if (pages[pageId]) pages[pageId].classList.add('active-page');
+
+      navBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.page === 'page-' + pageId) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const pageKey = this.dataset.page.replace('page-', '');
+        setActivePage(pageKey);
+      });
+    });
+
+    setActivePage('home');
+  })();
+</script>
+
+</body>
+</html>
